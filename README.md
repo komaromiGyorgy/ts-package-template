@@ -92,6 +92,6 @@ And four tools. Each one finds something that the others don't:
 - The release works the way [npm's docs](https://docs.npmjs.com/trusted-publishers) describe it. I tried all of it except the upload to npm, because I haven't published a real package with it yet.
 - GitHub tests the template on Linux, Windows and macOS, and with Node 22.12, 24 and 26.
 
-Claude Code wrote most of it, and I decided what goes in. The license is MIT, and `npm run setup` puts your name there, because the package is yours.
+I told Claude Code what I wanted, and it wrote most of the code and text. The license is MIT. `npm run setup` puts your name there, because the package is yours.
 
 For Vue components there's [vue-package-template](https://github.com/komaromiGyorgy/vue-package-template).
