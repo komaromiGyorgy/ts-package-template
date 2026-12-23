@@ -25,7 +25,7 @@ const MISTAKES = [
       ),
   },
   {
-    name: "You use something that your oldest Node doesn't have",
+    name: "You use a function that Node 22 doesn't have yet",
     users: '`RegExp.escape is not a function`',
     noticed: ['types', 'test:package'],
     change: (edit) =>

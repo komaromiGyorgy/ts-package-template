@@ -64,14 +64,14 @@ formatBytes(1536, { locale: 'en' }) // => '1.5 kB'
 formatBytes(999_999, { locale: 'hu' }) // => '1 MB'
 ```
 
-If a line in your README ends in `// =>`, it has to give exactly what comes after that. A text needs quotes, like here.
+If a line in your README ends in `// =>`, it has to give exactly what comes after that. Strings need quotes, like here.
 
 And four tools. Each one finds something that the others don't:
 
 | Command | Tool | Notices, for example |
 |---|---|---|
 | `npm run lint` | [oxlint](https://oxc.rs/docs/guide/usage/linter) | an `await` that you forgot |
-| `npm run types` | [TypeScript 7](https://www.typescriptlang.org) | something that your oldest Node doesn't have |
+| `npm run types` | [TypeScript 7](https://www.typescriptlang.org) | a function that Node 22 doesn't have yet |
 | `npm test` | [Vitest](https://vitest.dev) | a wrong result |
 | `npm run test:package` | [one file](scripts/test-package.mjs), made for this | everything that's only wrong after you publish |
 

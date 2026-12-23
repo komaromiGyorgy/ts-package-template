@@ -10,14 +10,14 @@ You need Node 22.12 or newer. Start with `npm install`.
 
 - The code is in `src/`, and the tests are in `test/`.
 - When you import one of your own files, write its ending too: `./other-file.ts`.
-- The examples in the README are tests too. A line that ends in `// => 3` has to give exactly 3. A text needs quotes: `// => 'three'`.
+- The examples in the README are tests too. A line that ends in `// => 3` has to give exactly 3. Strings need quotes: `// => 'three'`.
 
 ## Publish a new version
 
 1. Commit your changes.
 2. Run `npm version patch`. Use `minor` if there is something new, and `major` if somebody has to change their code.
 3. Run `git push --follow-tags`. GitHub checks the package again and uploads it to npm, but nobody can install it yet.
-4. Approve it with `npm stage approve`, or under "Staged Packages" on npmjs.com.
+4. Run `npm stage list`, and then `npm stage approve` with the id from that list. You can also approve it on npmjs.com, under "Staged Packages".
 
 The first version needs a few steps more. They're in the guides of the template that this package started from:
 

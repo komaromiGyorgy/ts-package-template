@@ -1,6 +1,6 @@
 # package.json, line by line
 
-This is the part that your users get to feel. The commands under `scripts` are only for you.
+Your users depend on these lines. The commands under `scripts` are only for you.
 
 ```json
 {
@@ -21,7 +21,7 @@ This is the part that your users get to feel. The commands under `scripts` are o
 |---|---|---|
 | `type` | Says that your `.js` files are ES modules | You can't build it, TypeScript gives you an error |
 | `exports` | Lists what people can import. The rest is private, so you can rename it any time | `Cannot find module` |
-| `files` | Lists what goes into the package. README, LICENSE and package.json always do | They get your tests, but not your code |
+| `files` | Lists what goes into the package. README, LICENSE and package.json always do | Without it, they get your tests, but not your code |
 | `sideEffects` | `false` lets bundlers like Vite leave out what nobody uses | Your code disappears from their app |
 | `engines` | The oldest Node that you promise. GitHub tests exactly this one | People with an older Node get no warning |
 | `repository` | Has to be your repository on GitHub | npm refuses the release |
@@ -39,7 +39,7 @@ This is the part that your users get to feel. The commands under `scripts` are o
 | your users have it already, and there can only be one, like React or Vue | `peerDependencies` | `npm install --save-peer that-package` |
 | you test or build with it | `devDependencies` | `npm install -D that-package` |
 
-If you put one in the wrong place, `npm run test:package` tells you.
+If your code or your types need a package, and it's only in `devDependencies`, `npm run test:package` tells you.
 
 ## The scripts that run on their own
 

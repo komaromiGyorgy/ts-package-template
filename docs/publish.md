@@ -37,7 +37,7 @@ You need:
 
 ## Let GitHub do the next ones
 
-Do this once, **when your second version is ready.** It tells npm to trust one workflow in your repository. So there's no token that somebody could steal.
+Do this once, **when your second version is finished, and before you raise its number.** It tells npm to trust one workflow in your repository. So there's no token that somebody could steal.
 
 1. **Connect them.** npm takes the name of the repository from your package.json.
 
@@ -47,7 +47,7 @@ Do this once, **when your second version is ready.** It tells npm to trust one w
 
 2. **Turn off tokens.** On npmjs.com, open your package, then **Settings** and **Publishing access**. Choose **Require two-factor authentication and disallow tokens**.
 
-3. **Publish your second version within two days.** The next part shows how. If it takes longer, the connection runs out. Then delete it on npmjs.com, and start again with step 1.
+3. **Publish your second version within two days.** The next part shows how. After two days without a release, the connection stops working. Then delete it on npmjs.com, and start again with step 1.
 
 ## Every new version
 

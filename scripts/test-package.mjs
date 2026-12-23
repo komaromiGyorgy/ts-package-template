@@ -27,7 +27,7 @@ const HINTS = [
   [/TS7016/, 'The package has no types for this, so it is "any" for your users.'],
   [
     /^README\.md, line \d+: error TS(1\d{3}|2304)\b/m,
-    'What comes after "// =>" in the README is code too, so a text needs quotes.',
+    'What comes after "// =>" in the README is code too, so a string needs quotes.',
   ],
   [
     /^node_modules.*TS2307/m,

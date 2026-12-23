@@ -6,7 +6,7 @@ I took the template and made one mistake at a time. After each one I ran the fou
 | The mistake | What your users get | Who notices |
 |---|---|---|
 | You forget an `await` | An error in your package stops their whole server | `lint` |
-| You use something that your oldest Node doesn't have | `RegExp.escape is not a function` | `types` |
+| You use a function that Node 22 doesn't have yet | `RegExp.escape is not a function` | `types` |
 | You use `process`, and somebody uses your package in a browser | `process is not defined` | `types` |
 | A result is wrong | Minus 1536 bytes are "-1,536 byte" and not "-1.5 kB" | `test` |
 | You import a package that only your tools installed | `Cannot find package 'nanoid'` | `test:package` |
