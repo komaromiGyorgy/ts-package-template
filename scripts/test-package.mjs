@@ -71,6 +71,7 @@ async function listFiles() {
         .slice(root.length + 1)
         .replaceAll('\\', '/'),
     )
+    .filter((file) => !file.startsWith('node_modules/'))
   const extra = files.filter(
     (file) =>
       !/^(dist\/|package\.json$|(readme|licen[cs]e|changelog)(\.\w+)?$)/i.test(file) || /\.(test|spec)\./.test(file),
@@ -200,7 +201,9 @@ function save(file, text) {
 function npm(cwd, ...args) {
   const cli = process.env.npm_execpath
   if (!cli?.endsWith('npm-cli.js')) throw new Error('Start this with "npm run test:package".')
-  return run(cwd, [cli, ...args, '--no-audit', '--no-fund', '--ignore-scripts=false', '--loglevel=error'])
+  // "npm publish --dry-run" hands its --dry-run down to every npm that it starts, also to this one.
+  const always = ['--dry-run=false', '--ignore-scripts=false', '--no-audit', '--no-fund', '--loglevel=error']
+  return run(cwd, [cli, ...args, ...always])
 }
 
 function node(...args) {
@@ -218,7 +221,8 @@ function run(cwd, args) {
         .split(/\r?\n/)
         .filter((line) => line.trim() && !line.startsWith('> '))
       const errors = lines.filter((line) => /error TS\d+|^\w*Error\b/.test(line))
-      reject(new Error((errors.length ? errors.slice(0, 5) : lines.slice(-5)).join('\n')))
+      const others = lines.filter((line) => !line.startsWith('npm '))
+      reject(new Error((errors.length ? errors.slice(0, 5) : (others.length ? others : lines).slice(-5)).join('\n')))
     })
   })
 }

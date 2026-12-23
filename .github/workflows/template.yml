@@ -51,4 +51,5 @@ jobs:
           if grep -rIl --exclude-dir=node_modules --exclude-dir=.git -e 'ts-package-template"' -e 'György' .; then exit 1; fi
           git status --short
       - run: npm ci
-      - run: npm run check
+      # Runs all the checks too, and publishes nothing.
+      - run: npm publish --dry-run --access public

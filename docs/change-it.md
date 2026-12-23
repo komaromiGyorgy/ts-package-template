@@ -102,6 +102,7 @@ You need it if your users are on an older Node. Then build with [tsdown](https:/
    export default defineConfig({
      entry: 'src/index.ts',
      format: ['esm', 'cjs'],
+     dts: true,
      exports: true,
      publint: true,
      attw: { profile: 'node16', level: 'error' },
