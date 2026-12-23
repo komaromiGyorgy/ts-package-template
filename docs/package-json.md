@@ -53,4 +53,4 @@ If your code or your types need a package, and it's only in `devDependencies`, `
 
 - **`tsconfig.json`** checks your code. `"types": []` is there so that TypeScript notices if you use something that only Node has. When you import one of your own files, write its ending too, like `./format-bytes.ts`. The build turns that into `.js`.
 - **`tsconfig.build.json`** builds it. It leaves out the tests.
-- **`.npmrc`** makes npm wait: it only installs versions that are at least a week old. When somebody hacks a package, the bad version is usually gone by then, [in 8 of 10 attacks](https://blog.yossarian.net/2025/11/21/We-should-all-be-using-dependency-cooldowns). npm knows this setting since version 11.10.
+- **`.npmrc`** makes npm wait: it only installs versions that are at least a week old. When somebody hacks a package, the bad version is usually gone by then, [in 8 of 10 attacks](https://blog.yossarian.net/2025/11/21/We-should-all-be-using-dependency-cooldowns). npm knows this setting since version 11.10. If you need a newer version right away, for example because it fixes a security problem, add `--min-release-age=0` to `npm install`.
