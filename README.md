@@ -1,0 +1,91 @@
+# ts-package-template
+
+A starting point for your own npm package in TypeScript. It has the build, the tests and the release, and a guide for each step.
+
+One thing is different here: **your README is a test.** Before you publish, `npm run test:package` packs your package, installs it in an empty project, and runs the examples from your README there. So you see what your users will see:
+
+```
+✓ pack     my-package-1.2.0.tgz, installed in an empty project
+✓ files    7 files, and all of them belong there
+✗ import   Cannot find package 'nanoid' imported from node_modules/my-package/dist/index.js
+           Your code needs it, so it belongs in "dependencies". Your own tests find it anyway, because it is installed here.
+
+Do not publish this yet.
+```
+
+The normal tests of this package were all green.
+
+I broke the template in 15 ways like this, one at a time. Lint, types and tests noticed 4 of them. The other 11 only showed up in the empty project. [Here are all 15](docs/mistakes.md), with what your users would get.
+
+## Make your package
+
+You need [Node](https://nodejs.org) 22.12 or newer, git, and a GitHub account.
+
+1. **Make a repository.** Click **Use this template** at the top of this page, then **Create a new repository**. Give it the name of your package.
+
+2. **Get it on your computer.**
+
+   ```sh
+   git clone https://github.com/you/your-package
+   cd your-package
+   npm install
+   ```
+
+3. **Make it yours.** This asks for a name, one sentence about it, and who you are. It writes that everywhere, and deletes what only the template needs.
+
+   ```sh
+   npm run setup
+   ```
+
+4. **Write your code** in `src/`, and the tests in `test/`. This runs the tests every time you save:
+
+   ```sh
+   npm run dev
+   ```
+
+5. **Check everything.** GitHub does the same for every push.
+
+   ```sh
+   npm run check
+   ```
+
+6. **Publish it.** [This guide](docs/publish.md) goes from your npm account to your second version.
+
+## What's in it
+
+One small function, so you can see how things fit together. Delete it when you have your own.
+
+```ts
+import { formatBytes } from 'ts-package-template'
+
+formatBytes(1536, { locale: 'en' }) // => '1.5 kB'
+formatBytes(999_999, { locale: 'hu' }) // => '1 MB'
+```
+
+If a line in your README ends in `// =>`, it has to give exactly what comes after that.
+
+And four tools. Each one is here because it notices a mistake that the others miss:
+
+| Command | Tool | Notices, for example |
+|---|---|---|
+| `npm run lint` | [oxlint](https://oxc.rs/docs/guide/usage/linter) | an `await` that you forgot |
+| `npm run types` | [TypeScript 7](https://www.typescriptlang.org) | something that your oldest Node doesn't have |
+| `npm test` | [Vitest](https://vitest.dev) | a wrong result |
+| `npm run test:package` | [one file](scripts/test-package.mjs), made for this | everything that's only wrong after you publish |
+
+`npm run check` runs all four.
+
+## The guides
+
+- **[Publish it](docs/publish.md)**: the first version by hand, and every later one from GitHub, without a token.
+- **[package.json, line by line](docs/package-json.md)**: what each line does, and what happens without it.
+- **[15 mistakes](docs/mistakes.md)**: what your users get, and who notices.
+- **[Change it](docs/change-it.md)**: a second import path, a command, Prettier, CommonJS. Also why they aren't in here.
+
+## Good to know
+
+- It only builds ES modules. `require()` can load them too, since Node 22.12.
+- The release goes the way [npm's docs](https://docs.npmjs.com/trusted-publishers) describe it. I tested it up to the upload, but I haven't published a real package with it yet.
+- GitHub tests the template on Linux, Windows and macOS, and with Node 22.12, 24 and 26.
+
+Claude Code wrote most of it, and I decided what goes in. The license is MIT, and `npm run setup` puts your name there, because the package is yours.
