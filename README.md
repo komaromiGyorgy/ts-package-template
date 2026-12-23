@@ -10,7 +10,9 @@ For example, your code imports `nanoid`, but you forgot to put it in `dependenci
 ✓ pack     my-package-1.2.0.tgz, installed in an empty project
 ✓ files    7 files, and all of them belong there
 ✗ import   Cannot find package 'nanoid' imported from node_modules/my-package/dist/index.js
-           Your code needs it, so it belongs in "dependencies". Your own tests find it anyway, because it is installed here.
+           Your code needs it, so it belongs in "dependencies".
+           Your own tests find it anyway, because it is installed here.
+✓ types    right in TypeScript 5.9.3 and 7.0.2, for Node and for bundlers like Vite
 
 Do not publish this yet.
 ```
@@ -91,3 +93,5 @@ And four tools. Each one finds something that the others don't:
 - GitHub tests the template on Linux, Windows and macOS, and with Node 22.12, 24 and 26.
 
 Claude Code wrote most of it, and I decided what goes in. The license is MIT, and `npm run setup` puts your name there, because the package is yours.
+
+For Vue components there's [vue-package-template](https://github.com/komaromiGyorgy/vue-package-template).

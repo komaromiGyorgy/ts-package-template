@@ -16,7 +16,7 @@ const OLDEST_TYPESCRIPT = '5.9'
 const HINTS = [
   [
     /Cannot find package/,
-    'Your code needs it, so it belongs in "dependencies". Your own tests find it anyway, because it is installed here.',
+    'Your code needs it, so it belongs in "dependencies".\nYour own tests find it anyway, because it is installed here.',
   ],
   [
     /ERR_REQUIRE_ASYNC_MODULE/,
@@ -43,11 +43,12 @@ let failed = false
 try {
   if (await step('pack', packAndInstall)) {
     await step('files', listFiles)
-    await step('import', () => namesOf('import'))
-    await step('require', () => namesOf('require'))
+    // If nobody can import it, the other two would only say the same again.
+    const loads = await step('import', () => namesOf('import'))
+    if (loads) await step('require', () => namesOf('require'))
     const examples = await saveExamples()
     await step('types', checkTypes)
-    await step('README', () => runExamples(examples))
+    if (loads) await step('README', () => runExamples(examples))
   }
   console.log(failed ? '\nDo not publish this yet.' : '\nThis works for somebody who only has your package.')
 } finally {
@@ -192,9 +193,8 @@ async function step(name, work) {
   } catch (error) {
     failed = true
     const hint = HINTS.find(([sign]) => sign.test(error.message))?.[1]
-    console.log(
-      `${styleText('red', '✗')} ${name.padEnd(8)} ${[...error.message.split('\n'), ...(hint ? [hint] : [])].join('\n           ')}`,
-    )
+    const text = [error.message.replace(/^Error \[\w+\]: /gm, ''), ...(hint ? [hint] : [])].join('\n')
+    console.log(`${styleText('red', '✗')} ${name.padEnd(8)} ${text.replaceAll('\n', '\n           ')}`)
   }
 }
 
