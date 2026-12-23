@@ -13,6 +13,10 @@ jobs:
   # Makes the mistakes from docs/mistakes.md, and follows the recipes from docs/change-it.md.
   test:
     if: github.repository == 'komaromiGyorgy/ts-package-template'
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1/4, 2/4, 3/4, 4/4]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -22,7 +26,7 @@ jobs:
         with:
           node-version: '26'
       - run: npm ci
-      - run: npm run test:template
+      - run: npm run test:template -- --part=${{ matrix.part }}
 
   # Makes a new package from the template, like you would.
   setup:

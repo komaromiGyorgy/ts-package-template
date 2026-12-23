@@ -25,7 +25,9 @@ const answers = {
   name: await question('name', 'Name of the package', repositoryHere.split('/')[1]?.toLowerCase(), checkName),
   description: await question('description', 'What does it do, in one sentence?'),
   author: await question('author', 'Your name', await ask('git', 'config', 'user.name')),
-  repository: await question('repository', 'Repository on GitHub', repositoryHere, async (answer) => (/^[\w.-]+\/[\w.-]+$/.test(answer) ? '' : 'Write it as owner/name.')),
+  repository: await question('repository', 'Repository on GitHub', repositoryHere, async (answer) =>
+    /^[\w.-]+\/[\w.-]+$/.test(answer) ? '' : 'Write it as owner/name.',
+  ),
   year: String(new Date().getFullYear()),
 }
 terminal?.off('close', nobodyThere).close()
@@ -50,7 +52,10 @@ Object.assign(lock.packages[''], { name: answers.name, version: '0.1.0' })
 await save('package-lock.json', lock)
 await writeFile('README.md', fill(await readFile('template/README.md', 'utf8')))
 await writeFile('CONTRIBUTING.md', fill(await readFile('template/CONTRIBUTING.md', 'utf8')))
-await writeFile('LICENSE', (await readFile('LICENSE', 'utf8')).replace(/^Copyright .*$/m, fill('Copyright (c) {{year}} {{author}}')))
+await writeFile(
+  'LICENSE',
+  (await readFile('LICENSE', 'utf8')).replace(/^Copyright .*$/m, fill('Copyright (c) {{year}} {{author}}')),
+)
 await Promise.all(ONLY_FOR_THE_TEMPLATE.map((path) => rm(path, { recursive: true, force: true })))
 
 console.log(`
@@ -76,19 +81,27 @@ async function question(key, label, suggestion = '', problemWith = async () => '
 }
 
 function nobodyThere() {
-  console.error('\nNothing is changed. You can also give all four answers at once, the first lines of template/setup.mjs show how.')
+  console.error(
+    '\nNothing is changed. You can also give all four answers at once, the first lines of template/setup.mjs show how.',
+  )
   process.exit(1)
 }
 
 async function checkName(name) {
-  if (!/^(@[a-z0-9~-][a-z0-9._~-]*\/)?[a-z0-9~-][a-z0-9._~-]*$/.test(name)) return 'npm only allows small letters, digits, ".", "_" and "-".'
+  if (!/^(@[a-z0-9~-][a-z0-9._~-]*\/)?[a-z0-9~-][a-z0-9._~-]*$/.test(name))
+    return 'npm only allows small letters, digits, ".", "_" and "-".'
   const taken = await ask(process.execPath, process.env.npm_execpath, 'view', name, 'version')
-  return taken ? `${name} exists on npm already, in version ${taken}. With your user name in front it's free: @your-npm-name/${name.split('/').at(-1)}` : ''
+  return taken
+    ? `${name} exists on npm already, in version ${taken}. With your user name in front it's free: @your-npm-name/${name.split('/').at(-1)}`
+    : ''
 }
 
 /** Asks another program, and takes silence for "no". */
 async function ask(program, ...args) {
-  return promisify(execFile)(program, args).then(({ stdout }) => stdout.trim(), () => '')
+  return promisify(execFile)(program, args).then(
+    ({ stdout }) => stdout.trim(),
+    () => '',
+  )
 }
 
 function fill(words) {
