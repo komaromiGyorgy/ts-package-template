@@ -9,33 +9,35 @@ You need:
 
 ## The first version
 
-1. **Log in.**
+1. **Save your work on GitHub.** GitHub runs all the checks then. You can watch them under **Actions** in your repository.
+
+   ```sh
+   git add --all
+   git commit -m "First version"
+   git push
+   ```
+
+2. **Log in to npm.**
 
    ```sh
    npm login
    ```
 
-2. **Look at what would go out.** This runs all the checks, lists the files, and publishes nothing.
+3. **Look at what would go out.** This runs the checks on your computer, lists the files, and publishes nothing.
 
    ```sh
    npm publish --dry-run
    ```
 
-3. **Publish it.** From now on everybody can install it.
+4. **Publish it.** From now on everybody can install it.
 
    ```sh
    npm publish --access public
    ```
 
-4. **Push it to GitHub,** if you haven't yet.
-
-   ```sh
-   git push
-   ```
-
 ## Let GitHub do the next ones
 
-You do this once. It tells npm that it can trust one workflow in your repository. So there's no token that somebody could steal.
+Do this once, **when your second version is ready.** It tells npm to trust one workflow in your repository. So there's no token that somebody could steal.
 
 1. **Connect them.** npm takes the name of the repository from your package.json.
 
@@ -45,32 +47,34 @@ You do this once. It tells npm that it can trust one workflow in your repository
 
 2. **Turn off tokens.** On npmjs.com, open your package, then **Settings** and **Publishing access**. Choose **Require two-factor authentication and disallow tokens**.
 
-3. **Publish the next version within two days.** npm forgets the connection if nothing comes through it by then. If that happens, delete it on npmjs.com and do step 1 again.
+3. **Publish your second version within two days.** The next part shows how. If it takes longer, the connection runs out. Then delete it on npmjs.com, and start again with step 1.
 
 ## Every new version
 
-1. **Raise the number.** This changes package.json, makes a commit, and puts a tag on it.
+1. **Commit your changes.** The next step stops if something isn't committed yet.
+
+2. **Raise the number.** This changes package.json, makes a commit, and puts a tag on it. [Which number?](#which-number)
 
    ```sh
    npm version patch
    ```
 
-2. **Push it, with the tag.**
+3. **Push it, with the tag.**
 
    ```sh
    git push --follow-tags
    ```
 
-3. **Wait for GitHub.** It runs all the checks again. Then it puts the package on npm's waiting list, where nobody can install it yet.
+4. **Wait for GitHub.** Under **Actions** you see how far it is. It runs all the checks again and uploads the package to npm. Nobody can install it yet. npm calls that "staged".
 
-4. **Approve it.** npm asks for your second factor. You can also do it on npmjs.com, under **Staged Packages**.
+5. **Approve it.** npm asks for your second factor. You can also do it on npmjs.com, under **Staged Packages**.
 
    ```sh
    npm stage list
    npm stage approve the-id-from-the-list
    ```
 
-Step 4 is there for a reason. If somebody gets into your GitHub account, or if one of your tools is poisoned, they still can't publish.
+Only you can do the last step. If somebody gets into your GitHub account, or hacks a tool that you use, they still can't publish.
 
 ### Which number
 
@@ -99,9 +103,10 @@ git push --follow-tags
 
 | What you see | What it means |
 |---|---|
+| `Git working directory not clean` | Something isn't committed yet. Commit it, and run `npm version` again. |
 | `ENEEDAUTH` in the release on GitHub | npm doesn't know this workflow. The names have to be exactly the same: the repository in package.json, and `release.yml`. |
 | `The tag has to match the version` | You made the tag by hand. Use `npm version`, it does both. |
-| `You cannot publish over the previously published versions` | This number is taken, also if it's still on the waiting list. Raise it again. |
+| `You cannot publish over the previously published versions` | This number is taken, also if you haven't approved it yet. Raise it again. |
 | `402 Payment Required` | A name like `@you/package` is private at first. Add `--access public`. |
 
 **A bad version is out?** Publish a better one, and put a warning on the bad one:

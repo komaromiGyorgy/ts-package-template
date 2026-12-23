@@ -1,5 +1,5 @@
-# Runs when you push a version tag, for example v1.2.0. It puts the package on npm's waiting list.
-# Nobody can install it before you approve it there. How: https://github.com/komaromiGyorgy/ts-package-template/blob/main/docs/publish.md
+# Runs when you push a version tag, for example v1.2.0. It uploads the package to npm,
+# but nobody can install it before you approve it there. How: https://github.com/komaromiGyorgy/ts-package-template/blob/main/docs/publish.md
 name: Release
 
 on:

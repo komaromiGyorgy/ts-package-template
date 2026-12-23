@@ -7,7 +7,7 @@ The template is small on purpose. This page shows how to add what you miss, and 
 So people can write `import { units } from 'your-package/units'`.
 
 1. Make the file, for example `src/units.ts`.
-2. Add it to `exports` in package.json. The first line is what you had before.
+2. Add it to `exports` in package.json. Until now there was only one path. With two, it looks like this:
 
    ```json
    "exports": {
@@ -115,4 +115,4 @@ You need it if your users are on an older Node. Then build with [tsdown](https:/
 
 ## Why `tsc` builds it
 
-`tsc` turns each file into JavaScript and writes its types, and that's all a library needs. Your users have their own bundler. It's also one tool less that can break or go out of date.
+`tsc` turns each file into JavaScript and writes its types, and that's all a library needs. A bundler like Vite is for the app, and your users have their own. It's also one tool less that can break or go out of date.

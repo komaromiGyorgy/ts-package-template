@@ -19,11 +19,11 @@ This is the part that your users get to feel. The commands under `scripts` are o
 
 | Line | What it does | What happens if it's wrong |
 |---|---|---|
-| `type` | Says that your `.js` files are ES modules | TypeScript stops you |
+| `type` | Says that your `.js` files are ES modules | You can't build it, TypeScript gives you an error |
 | `exports` | Lists what people can import. The rest is private, so you can rename it any time | `Cannot find module` |
 | `files` | Lists what goes into the package. README, LICENSE and package.json always do | They get your tests, but not your code |
-| `sideEffects` | `false` lets bundlers leave out what nobody uses | Your code disappears from their app |
-| `engines` | The oldest Node that you promise. GitHub tests exactly this one | A warning too late, or none |
+| `sideEffects` | `false` lets bundlers like Vite leave out what nobody uses | Your code disappears from their app |
+| `engines` | The oldest Node that you promise. GitHub tests exactly this one | People with an older Node get no warning |
 | `repository` | Has to be your repository on GitHub | npm refuses the release |
 
 **You don't see a line for the types.** TypeScript finds them on its own, because `dist/index.d.ts` is next to `dist/index.js`.
@@ -51,6 +51,6 @@ If you put one in the wrong place, `npm run test:package` tells you.
 
 ## The other files
 
-- **`tsconfig.json`** checks your code. `"types": []` is there so that TypeScript notices if you use something that only Node has.
+- **`tsconfig.json`** checks your code. `"types": []` is there so that TypeScript notices if you use something that only Node has. When you import one of your own files, write its ending too, like `./format-bytes.ts`. The build turns that into `.js`.
 - **`tsconfig.build.json`** builds it. It leaves out the tests.
-- **`.npmrc`** makes npm wait: it only installs versions that are at least a week old. [In 8 of 10 attacks](https://blog.yossarian.net/2025/11/21/We-should-all-be-using-dependency-cooldowns) the poisoned version was gone by then. npm knows this setting since version 11.10.
+- **`.npmrc`** makes npm wait: it only installs versions that are at least a week old. When somebody hacks a package, the bad version is usually gone by then, [in 8 of 10 attacks](https://blog.yossarian.net/2025/11/21/We-should-all-be-using-dependency-cooldowns). npm knows this setting since version 11.10.

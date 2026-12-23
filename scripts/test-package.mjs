@@ -26,6 +26,10 @@ const HINTS = [
   [/ERR_MODULE_NOT_FOUND/, 'That file is not in the package. Look at "files" and "exports" in package.json.'],
   [/TS7016/, 'The package has no types for this, so it is "any" for your users.'],
   [
+    /^README\.md, line \d+: error TS(1\d{3}|2304)\b/m,
+    'What comes after "// =>" in the README is code too, so a text needs quotes.',
+  ],
+  [
     /^node_modules.*TS2307/m,
     'Your types need a package that your users do not have. It belongs in "dependencies" too.',
   ],
@@ -122,7 +126,7 @@ async function checkTypes() {
   )
   const broken = runs.find(({ status }) => status === 'rejected')
   if (broken) throw broken.reason
-  return `right in TypeScript ${versions.join(' and ')}, for Node and for bundlers`
+  return `right in TypeScript ${versions.join(' and ')}, for Node and for bundlers like Vite`
 }
 
 /** Takes the examples out of the README. A block counts as an example if it imports this package. */

@@ -2,7 +2,9 @@
 
 A starting point for your own npm package in TypeScript. It has the build, the tests and the release, and a guide for each step.
 
-One thing is different here: **your README is a test.** Before you publish, `npm run test:package` packs your package, installs it in an empty project, and runs the examples from your README there. So you see what your users will see:
+**It also tests your README.** Before you publish, `npm run test:package` packs your package, installs it in an empty project, and runs the examples from your README there.
+
+For example, your code imports `nanoid`, but you forgot to put it in `dependencies`. Then you get this:
 
 ```
 ✓ pack     my-package-1.2.0.tgz, installed in an empty project
@@ -13,9 +15,9 @@ One thing is different here: **your README is a test.** Before you publish, `npm
 Do not publish this yet.
 ```
 
-The normal tests of this package were all green.
+Lint, types and the normal tests are all green in that case.
 
-I broke the template in 15 ways like this, one at a time. Lint, types and tests noticed 4 of them. The other 11 only showed up in the empty project. [Here are all 15](docs/mistakes.md), with what your users would get.
+I made 15 mistakes in this template, one at a time, to see what notices them. Lint, types and tests found 4. The other 11 only showed up in the empty project. [Here are all 15](docs/mistakes.md), with what your users would get.
 
 ## Make your package
 
@@ -31,19 +33,19 @@ You need [Node](https://nodejs.org) 22.12 or newer, git, and a GitHub account.
    npm install
    ```
 
-3. **Make it yours.** This asks for a name, one sentence about it, and who you are. It writes that everywhere, and deletes what only the template needs.
+3. **Make it yours.** This asks for the name, one sentence about it, your own name and the repository. It writes them everywhere, and deletes what only the template needs.
 
    ```sh
    npm run setup
    ```
 
-4. **Write your code** in `src/`, and the tests in `test/`. This runs the tests every time you save:
+4. **Write your code.** The example is in `src/`, `test/` and the README. Put your own in its place. This runs the tests every time you save:
 
    ```sh
    npm run dev
    ```
 
-5. **Check everything.** GitHub does the same for every push.
+5. **Check everything.** GitHub does the same when you push to `main`, and for every pull request.
 
    ```sh
    npm run check
@@ -53,7 +55,7 @@ You need [Node](https://nodejs.org) 22.12 or newer, git, and a GitHub account.
 
 ## What's in it
 
-One small function, so you can see how things fit together. Delete it when you have your own.
+One small function, so you can see how things fit together:
 
 ```ts
 import { formatBytes } from 'ts-package-template'
@@ -62,9 +64,9 @@ formatBytes(1536, { locale: 'en' }) // => '1.5 kB'
 formatBytes(999_999, { locale: 'hu' }) // => '1 MB'
 ```
 
-If a line in your README ends in `// =>`, it has to give exactly what comes after that.
+If a line in your README ends in `// =>`, it has to give exactly what comes after that. A text needs quotes, like here.
 
-And four tools. Each one is here because it notices a mistake that the others miss:
+And four tools. Each one finds something that the others don't:
 
 | Command | Tool | Notices, for example |
 |---|---|---|
@@ -85,7 +87,7 @@ And four tools. Each one is here because it notices a mistake that the others mi
 ## Good to know
 
 - It only builds ES modules. `require()` can load them too, since Node 22.12.
-- The release goes the way [npm's docs](https://docs.npmjs.com/trusted-publishers) describe it. I tested it up to the upload, but I haven't published a real package with it yet.
+- The release works the way [npm's docs](https://docs.npmjs.com/trusted-publishers) describe it. I tried all of it except the upload to npm, because I haven't published a real package with it yet.
 - GitHub tests the template on Linux, Windows and macOS, and with Node 22.12, 24 and 26.
 
 Claude Code wrote most of it, and I decided what goes in. The license is MIT, and `npm run setup` puts your name there, because the package is yours.
