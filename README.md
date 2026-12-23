@@ -25,7 +25,7 @@ I made 15 mistakes in this template, one at a time, to see what notices them. Li
 
 You need [Node](https://nodejs.org) 22.12 or newer, git, and a GitHub account.
 
-1. **Make a repository.** Click **Use this template** at the top of this page, then **Create a new repository**. Give it the name of your package.
+1. **Make a repository.** [This link](https://github.com/new?template_name=ts-package-template&template_owner=komaromiGyorgy) opens GitHub, with the template already chosen. Give it the name of your package.
 
 2. **Get it on your computer.**
 
