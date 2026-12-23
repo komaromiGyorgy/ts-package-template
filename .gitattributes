@@ -1,0 +1,2 @@
+# The scripts are tools and not your package, so GitHub doesn't count them as its language.
+*.mjs linguist-vendored
